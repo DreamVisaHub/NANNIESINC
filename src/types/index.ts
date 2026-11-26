@@ -6,7 +6,8 @@ export type PageId =
   | 'how-it-works'
   | 'locations'
   | 'contact'
-  | 'careers';
+  | 'careers'
+  | 'verify-offer';
 
 export type ServiceType = 'nanny' | 'caregiver' | 'both';
 

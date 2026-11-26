@@ -22,6 +22,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'caregiver-services', label: 'Caregiver Services' },
     { id: 'how-it-works', label: 'How It Works' },
     { id: 'locations', label: 'Locations' },
+    { id: 'careers', label: 'Careers' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -70,13 +71,7 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Zone 3: Primary Actions */}
-          <div className="hidden sm:flex items-center gap-4">
-            <button
-              onClick={() => handleNavClick('careers')}
-              className="text-xs font-medium text-[#5F6864] hover:text-[#174C4B] transition-colors whitespace-nowrap cursor-pointer px-2 py-1"
-            >
-              Looking for Work?
-            </button>
+          <div className="hidden sm:flex items-center gap-3">
             <button
               onClick={() => onOpenInquiry()}
               className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-[#174C4B] rounded-md hover:bg-[#0F3332] active:scale-[0.98] transition-all shadow-sm whitespace-nowrap cursor-pointer"
@@ -137,12 +132,6 @@ export const Header: React.FC<HeaderProps> = ({
               className="w-full py-3 text-center text-sm font-medium text-white bg-[#174C4B] rounded-md shadow-sm"
             >
               Find Care for Your Family
-            </button>
-            <button
-              onClick={() => handleNavClick('careers')}
-              className="w-full py-2.5 text-center text-sm font-medium text-[#174C4B] border border-[#174C4B]/20 rounded-md hover:bg-white"
-            >
-              Looking for Work as a Nanny or Caregiver?
             </button>
           </div>
         </div>

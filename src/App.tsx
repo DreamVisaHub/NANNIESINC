@@ -11,6 +11,7 @@ import { HowItWorksPage } from './pages/HowItWorksPage';
 import { LocationsPage } from './pages/LocationsPage';
 import { ContactPage } from './pages/ContactPage';
 import { CareersPage } from './pages/CareersPage';
+import { OfferVerificationPage } from './pages/OfferVerificationPage';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
@@ -31,6 +32,7 @@ export default function App() {
           'locations',
           'contact',
           'careers',
+          'verify-offer',
         ].includes(hash)
       ) {
         setCurrentPage(hash);
@@ -108,6 +110,12 @@ export default function App() {
         )}
         {currentPage === 'careers' && (
           <CareersPage
+            onNavigate={handleNavigate}
+            onOpenInquiry={handleOpenInquiry}
+          />
+        )}
+        {currentPage === 'verify-offer' && (
+          <OfferVerificationPage
             onNavigate={handleNavigate}
             onOpenInquiry={handleOpenInquiry}
           />
