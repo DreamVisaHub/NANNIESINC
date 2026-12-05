@@ -5,8 +5,6 @@ import {
   CheckCircle2,
   AlertCircle,
   FileText,
-  Download,
-  ExternalLink,
   Building2,
   Mail,
   Phone,
@@ -14,7 +12,6 @@ import {
   Loader2,
   Copy,
   Check,
-  Printer,
   RotateCcw,
   Eye,
   FileCheck2,
@@ -68,7 +65,7 @@ export interface OfferLetterVerificationProps {
 }
 
 const DEFAULT_COMPANY_ID = '6b07e69442128d8008f68a44';
-const API_BASE_URL = 'https://offer-letter-app-one.vercel.app/api/v1/public/offers';
+const API_BASE_URL = 'https://offer-letter-app.onrender.com/api/v1/public/offers';
 
 export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = ({
   companyId = DEFAULT_COMPANY_ID,
@@ -98,9 +95,9 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
   }, [defaultReference]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // Automatically uppercase and strip unnecessary space sequences
+    // Automatically uppercase and trim spaces
     const rawVal = e.target.value;
-    setReferenceInput(rawVal.toUpperCase());
+    setReferenceInput(rawVal.trim().toUpperCase());
     if (error) setError(null);
   };
 
@@ -192,18 +189,6 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
     navigator.clipboard.writeText(offerData.reference);
     setCopiedRef(true);
     setTimeout(() => setCopiedRef(false), 2000);
-  };
-
-  const handlePrintDocument = () => {
-    if (!offerData?.file?.url) return;
-    window.open(offerData.file.url, '_blank');
-  };
-
-  const formatFileSize = (bytes?: number): string => {
-    if (!bytes || isNaN(bytes)) return '';
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
   };
 
   const formatDate = (isoString?: string): string => {
@@ -473,7 +458,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
 
           {/* Details Grid: Metadata & Company Info */}
           <div className="p-6 sm:p-8 bg-slate-50/50 border-b border-slate-200">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               
               {/* Issued By / Company Details */}
               <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-2xs space-y-3">
@@ -547,39 +532,6 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                 </div>
               </div>
 
-              {/* Document File Metadata */}
-              <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-2xs space-y-3 md:col-span-2 lg:col-span-1">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  <FileText className="w-4 h-4 text-emerald-600" />
-                  <span>Attached Document</span>
-                </div>
-                <div>
-                  <h4 className="text-base font-semibold text-slate-900 truncate" title={offerData.file?.originalName || 'Offer_Letter.pdf'}>
-                    {offerData.file?.originalName || 'Official_Offer_Letter.pdf'}
-                  </h4>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    {offerData.file?.format?.toUpperCase() || (isPdf ? 'PDF' : 'DOCUMENT')}
-                    {offerData.file?.size ? ` · ${formatFileSize(offerData.file.size)}` : ''}
-                  </p>
-                </div>
-
-                <div className="pt-2 border-t border-slate-100 flex items-center gap-2">
-                  {fileUrl ? (
-                    <a
-                      href={fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 hover:text-emerald-900 transition-colors"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Direct Download</span>
-                    </a>
-                  ) : (
-                    <span className="text-xs text-slate-400">No external link attached</span>
-                  )}
-                </div>
-              </div>
-
             </div>
           </div>
 
@@ -599,32 +551,6 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                   </p>
                 </div>
               </div>
-
-              {/* Action Toolbar for Document */}
-              <div className="flex items-center gap-2 flex-wrap">
-                {fileUrl && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handlePrintDocument}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors cursor-pointer"
-                    >
-                      <Printer className="w-3.5 h-3.5" />
-                      <span>Print Document</span>
-                    </button>
-
-                    <a
-                      href={fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium transition-colors shadow-2xs cursor-pointer"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>Open in New Tab</span>
-                    </a>
-                  </>
-                )}
-              </div>
             </div>
 
             {/* Document Render Surface */}
@@ -633,83 +559,40 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                 <>
                   {/* PDF Document Viewer */}
                   {isPdf && (
-                    <div className="space-y-4">
-                      <div className="relative w-full rounded-xl overflow-hidden border border-slate-300 bg-slate-100 shadow-inner">
-                        <iframe
-                          src={fileUrl}
-                          className="w-full h-[600px] sm:h-[750px] border-0 rounded-xl bg-white"
-                          title="Official Offer Letter Document PDF Preview"
-                        />
-                      </div>
-                      
-                      {/* Secondary helper button below PDF iframe */}
-                      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600">
-                        <span className="flex items-center gap-2">
-                          <Info className="w-4 h-4 text-emerald-600" />
-                          If the PDF viewer does not render on your device or browser, use the direct link.
-                        </span>
-                        <a
-                          href={fileUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-2"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                          <span>Open / Download PDF Directly</span>
-                        </a>
-                      </div>
+                    <div className="relative w-full rounded-xl overflow-hidden border border-slate-300 bg-slate-100 shadow-inner">
+                      <iframe
+                        src={fileUrl}
+                        className="w-full h-[600px] sm:h-[750px] border-0 rounded-xl bg-white"
+                        title="Official Offer Letter Document PDF Preview"
+                      />
                     </div>
                   )}
 
                   {/* Image Document Viewer */}
                   {isImage && !imageError && (
-                    <div className="space-y-4">
-                      <div className="p-4 sm:p-6 bg-slate-100/70 rounded-xl border border-slate-200 flex items-center justify-center">
-                        <img
-                          src={fileUrl}
-                          alt="Official Offer Letter Document"
-                          onError={() => setImageError(true)}
-                          className="max-h-[600px] sm:max-h-[750px] w-auto object-contain mx-auto rounded-xl shadow-md border border-slate-200 bg-white"
-                        />
-                      </div>
-                      <div className="flex justify-end">
-                        <a
-                          href={fileUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-900"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                          <span>Download High-Resolution Image</span>
-                        </a>
-                      </div>
+                    <div className="p-4 sm:p-6 bg-slate-100/70 rounded-xl border border-slate-200 flex items-center justify-center">
+                      <img
+                        src={fileUrl}
+                        alt="Offer Document"
+                        onError={() => setImageError(true)}
+                        className="max-h-[600px] sm:max-h-[750px] w-auto object-contain mx-auto rounded-xl shadow border border-slate-200 bg-white"
+                      />
                     </div>
                   )}
 
                   {/* Fallback View: Neither PDF nor Image, or Image Failed to Load */}
                   {(!isPdf && !isImage) || imageError ? (
-                    <div className="p-10 text-center bg-slate-50 rounded-xl border border-dashed border-slate-300 space-y-4">
+                    <div className="p-10 text-center bg-slate-50 rounded-xl border border-dashed border-slate-300 space-y-3">
                       <div className="w-14 h-14 mx-auto rounded-full bg-slate-200 flex items-center justify-center text-slate-600">
                         <FileText className="w-7 h-7" />
                       </div>
                       <div className="space-y-1">
                         <h5 className="text-base font-semibold text-slate-900">
-                          {offerData.file?.originalName || 'Offer Letter Document Attached'}
+                          Document Preview Unavailable
                         </h5>
                         <p className="text-xs text-slate-500 max-w-md mx-auto">
-                          An official file is linked to this record. You can open or download the complete document file directly using the button below.
+                          This verified offer record does not have an inline PDF or image preview available in this browser.
                         </p>
-                      </div>
-                      <div>
-                        <a
-                          href={fileUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-sm transition-all shadow-sm cursor-pointer"
-                        >
-                          <Download className="w-4 h-4" />
-                          <span>Download Official Document</span>
-                        </a>
                       </div>
                     </div>
                   ) : null}
