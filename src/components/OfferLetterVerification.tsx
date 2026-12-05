@@ -265,7 +265,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
 
   return (
     <div className={`w-full max-w-5xl mx-auto space-y-8 ${className}`}>
-      
+
       {/* Optional Top Executive Header */}
       {showTitleHeader && (
         <div className="text-center space-y-4">
@@ -344,23 +344,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
             </button>
           </div>
 
-          {/* Quick Helper and Sample Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-500">
-            <div className="flex items-center gap-1.5">
-              <Info className="w-3.5 h-3.5 text-slate-400" />
-              <span>Reference code is located at the top-right of your official notice.</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-slate-400">Sample Reference:</span>
-              <button
-                type="button"
-                onClick={() => handleSampleClick('OFF-2026-CZY9LD')}
-                className="font-mono text-emerald-700 hover:text-emerald-800 font-medium underline underline-offset-2 decoration-emerald-300 hover:decoration-emerald-600 transition-colors"
-              >
-                OFF-2026-CZY9LD
-              </button>
-            </div>
-          </div>
+
         </form>
 
         {/* Loading Spinner Indicator */}
@@ -459,7 +443,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
           {/* Details Grid: Metadata & Company Info */}
           <div className="p-6 sm:p-8 bg-slate-50/50 border-b border-slate-200">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              
+
               {/* Issued By / Company Details */}
               <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-2xs space-y-3">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
